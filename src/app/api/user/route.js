@@ -133,98 +133,98 @@ export async function POST(req) {
 }
 
 
-// export async function GET(request) {
-//   // Extract the search query from the request's URL
-//   const { searchParams } = new URL(request.url);
-//   const businessName = searchParams.get("businessName");
+export async function GET(request) {
+  // Extract the search query from the request's URL
+  const { searchParams } = new URL(request.url);
+  const businessName = searchParams.get("businessName");
 
-//   if (!businessName) {
-//     return NextResponse.json(
-//       { message: "Business name is required" },
-//       { status: 400 }
-//     );
-//   }
+  if (!businessName) {
+    return NextResponse.json(
+      { message: "Business name is required" },
+      { status: 400 }
+    );
+  }
 
-//   // Pagination parameters
-//   const page = parseInt(searchParams.get("page")) || 1;
-//   const limit = parseInt(searchParams.get("limit")) || 5;
-//   const offset = (page - 1) * limit;
+  // Pagination parameters
+  const page = parseInt(searchParams.get("page")) || 1;
+  const limit = parseInt(searchParams.get("limit")) || 5;
+  const offset = (page - 1) * limit;
 
-//   const whereConditions = {
-//     status: "approved",
-//     businessName: { [Op.like]: `%${businessName}%` }, // Case-insensitive match
-//   };
+  const whereConditions = {
+    status: "approved",
+    businessName: { [Op.like]: `%${businessName}%` }, // Case-insensitive match
+  };
 
-//   try {
-//     // Fetch business profiles
-//     const { rows: businessProfiles, count: totalRecords } =
-//       await db.User.findAndCountAll({
-//         attributes: ["username", "email"], // Select only the needed fields from User
-//         include: [
-//           {
-//             model: db.BusinessProfile,
-//             as: "businessProfile",
-//             where: whereConditions,
-//             attributes: [
-//               "businessName",
-//               "profileThumb",
-//               "description",
-//               "rating",
-//               "verified",
-//               "category",
-//               "subcategory",
-//             ],
-//             required: true, // Only fetch users with matching business profiles
-//           },
-//         ],
-//         order: [["createdAt", "DESC"]],
-//         offset: offset,
-//         limit: limit, // Pagination limit
-//       });
+  try {
+    // Fetch business profiles
+    const { rows: businessProfiles, count: totalRecords } =
+      await db.User.findAndCountAll({
+        attributes: ["username", "email"], // Select only the needed fields from User
+        include: [
+          {
+            model: db.BusinessProfile,
+            as: "businessProfile",
+            where: whereConditions,
+            attributes: [
+              "businessName",
+              "profileThumb",
+              "description",
+              "rating",
+              "verified",
+              "category",
+              "subcategory",
+            ],
+            required: true, // Only fetch users with matching business profiles
+          },
+        ],
+        order: [["createdAt", "DESC"]],
+        offset: offset,
+        limit: limit, // Pagination limit
+      });
 
-//     // Enrich profiles with review data
-//     const enrichedProfiles = await Promise.all(
-//       businessProfiles.map(async (profile) => {
-//         const totalReviews = await db.Review.count({
-//           where: { profileId: profile.username, status: "approved" },
-//         });
+    // Enrich profiles with review data
+    const enrichedProfiles = await Promise.all(
+      businessProfiles.map(async (profile) => {
+        const totalReviews = await db.Review.count({
+          where: { profileId: profile.username, status: "approved" },
+        });
 
-//         const averageRatingResult = await db.Review.findOne({
-//           where: { profileId: profile.username, status: "approved" },
-//           attributes: [
-//             [
-//               db.Sequelize.fn("AVG", db.Sequelize.col("rating")),
-//               "averageRating",
-//             ],
-//           ],
-//           raw: true,
-//         });
+        const averageRatingResult = await db.Review.findOne({
+          where: { profileId: profile.username, status: "approved" },
+          attributes: [
+            [
+              db.Sequelize.fn("AVG", db.Sequelize.col("rating")),
+              "averageRating",
+            ],
+          ],
+          raw: true,
+        });
 
-//         const averageRating = averageRatingResult?.averageRating || 0;
+        const averageRating = averageRatingResult?.averageRating || 0;
 
-//         return {
-//           ...profile.toJSON(),
-//           totalReviews,
-//           averageRating: parseFloat(averageRating).toFixed(1), // Format to one decimal place
-//         };
-//       })
-//     );
+        return {
+          ...profile.toJSON(),
+          totalReviews,
+          averageRating: parseFloat(averageRating).toFixed(1), // Format to one decimal place
+        };
+      })
+    );
 
-//     // Calculate total pages for pagination
-//     const totalPages = Math.ceil(totalRecords / limit);
+    // Calculate total pages for pagination
+    const totalPages = Math.ceil(totalRecords / limit);
 
-//     // Return the enriched profiles with pagination info
-//     return NextResponse.json({
-//       businessProfiles: enrichedProfiles,
-//       totalRecords,
-//       totalPages,
-//       currentPage: page,
-//     });
-//   } catch (error) {
-//     console.error("Error fetching profiles:", error);
-//     return NextResponse.json(
-//       { message: "Error fetching profiles" },
-//       { status: 500 }
-//     );
-//   }
-// }
+    // Return the enriched profiles with pagination info
+    return NextResponse.json({
+      businessProfiles: enrichedProfiles,
+      totalRecords,
+      totalPages,
+      currentPage: page,
+    });
+  } catch (error) {
+    console.error("Error fetching profiles:", error);
+    return NextResponse.json(
+      { message: "Error fetching profiles" },
+      { status: 500 }
+    );
+  }
+}
