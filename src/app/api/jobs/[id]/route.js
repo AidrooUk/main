@@ -31,6 +31,35 @@ export async function PUT(request, { params }) {
     });
   }
 }
+
+export async function GET(request, { params }) {
+  
+  const { id } = params; // Fetch the username from the URL
+ 
+
+  try {
+    const job = await db.JobPost.findByPk(id);
+
+    if (!job) {
+      return NextResponse.json(
+        { status: 404, message: "Jobs not found" },
+        { status: 404 }
+      );
+    }
+
+      
+    return NextResponse.json({
+      status: 200,
+      message: "job retrieve successfully",
+      data: job,
+    });
+  } catch (error) {
+    return NextResponse.json({
+      status: 500,
+      message: "An error occurred while job.",
+    });
+  }
+}
 export async function DELETE(request, { params }) {
   const { id } = params; // Get review ID from URL params
 

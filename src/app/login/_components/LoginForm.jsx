@@ -45,59 +45,76 @@ export default function LoginForm() {
   const handleChange = (e) => {
     setUserData({ ...userData, [e.target.name]: e.target.value });
   };
+  // const handleDeleteFile = async () => {
+  //   try {
+  //     const response = await fetch("/api/upload", { method: "GET" });
+  //     const data = await response.json();
 
+  //     if (response.ok) {
+  //       alert(data.message); // Success message
+  //     } else {
+  //       alert(`Failed: ${data.message}`); // Error message
+  //     }
+  //   } catch (error) {
+  //     console.error("Error:", error);
+  //     alert("An unexpected error occurred");
+  //   }
+  // };
   return (
-    <form className="  space-y-8 " onSubmit={(e) => handleSubmit(e)}>
-      <div className=" w-32 mx-auto ">
-        <Link href="/">
-          <ResponsiveImage
-            src={logo}
-            alt="aidroo logo image"
-            width={500}
-            height={300}
-          />
-        </Link>
-      </div>
-      <Input
-        type="email"
-        className="mb-4"
-        icon={MdOutlineMail}
-        placeholder="Email"
-        name="email"
-        value={userData.email}
-        onChange={handleChange}
-        required
-      />
-      <PasswordInput
-        placeholder="Create Password"
-        name="password"
-        value={userData.password}
-        onChange={(e) =>
-          setUserData({ ...userData, [e.target.name]: e.target.value })
-        }
-      />
+    <>
+      <form className="  space-y-8 " onSubmit={(e) => handleSubmit(e)}>
+        <div className=" w-32 mx-auto ">
+          <Link href="/">
+            <ResponsiveImage
+              src={logo}
+              alt="aidroo logo image"
+              width={500}
+              height={300}
+            />
+          </Link>
+        </div>
+        <Input
+          type="email"
+          className="mb-4"
+          icon={MdOutlineMail}
+          placeholder="Email"
+          name="email"
+          value={userData.email}
+          onChange={handleChange}
+          required
+        />
+        <PasswordInput
+          placeholder="Create Password"
+          name="password"
+          value={userData.password}
+          onChange={(e) =>
+            setUserData({ ...userData, [e.target.name]: e.target.value })
+          }
+        />
 
-      <div className="flex items-center space-x-2">
-        <Checkbox id="terms" className="w-4 h-4  " />
-        <label
-          htmlFor="terms"
-          className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+        <div className="flex items-center space-x-2">
+          <Checkbox id="terms" className="w-4 h-4  " />
+          <label
+            htmlFor="terms"
+            className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+          >
+            Remember Login
+          </label>
+        </div>
+        {error && (
+          <p className="text-red-400 bg-red-100 p-2 rounded-md text-center">
+            {error}
+          </p>
+        )}
+        <Button
+          variant="fillButton"
+          className="h-10  md:text-xl"
+          disabled={loading}
         >
-          Remember Login
-        </label>
-      </div>
-      {error && (
-        <p className="text-red-400 bg-red-100 p-2 rounded-md text-center">
-          {error}
-        </p>
-      )}
-      <Button
-        variant="fillButton"
-        className="h-10  md:text-xl"
-        disabled={loading}
-      >
-        Login
-      </Button>
-    </form>
+          Login
+        </Button>
+      </form>
+      
+    </>
   );
 }

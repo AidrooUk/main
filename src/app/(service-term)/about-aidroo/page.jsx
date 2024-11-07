@@ -73,7 +73,7 @@ const AboutTermsContent = () => {
           </div>
           <div className="bottom">
             <div className="content">
-              <span className="name"> Solimul Hasan Khan</span>
+              <span className="name"> Paul Mccomish</span>
               <span className="about-me">
                 is the founder and CEO of Aidroo, a Europe-based jobs and
                 directory company

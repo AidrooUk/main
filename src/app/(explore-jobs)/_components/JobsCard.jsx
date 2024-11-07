@@ -3,11 +3,13 @@ import ResponsiveImage from "@/components/ResponsiveImage/ResponsiveImage";
 import { Button } from "@/components/ui/button";
 import { font14, font16 } from "@/constant";
 import { locationIcon, moneyBag, profilePic, schedule } from "@/exportImage";
+import Link from "next/link";
+
+export default function JobsCard({ job}) {
 
  
-
-export default function JobsCard({ job }) {
   const {
+    id,
     title,
     description,
     images,
@@ -19,7 +21,7 @@ export default function JobsCard({ job }) {
     location,
     country,
   } = job;
-  
+
   return (
     <div>
       <div className="w-full rounded-lg border p-6 flex flex-col space-y-2">
@@ -129,14 +131,15 @@ export default function JobsCard({ job }) {
             ))}
           </div>
         )}
-
-        <Button
-          variant="hover"
-          size="sm"
-          className=" max-w-40 mx-auto rounded-full   hover:ring-1 ring-primary_color ring-offset-2 animate-in duration-100 hover:zoom-in-50"
-        >
-          Apply Now
-        </Button>
+        <Link href={`latest-jobs/${id}`}>
+          <Button
+            variant="hover"
+            size="sm"
+            className=" max-w-40 mx-auto rounded-full   hover:ring-1 ring-primary_color ring-offset-2 animate-in duration-100 hover:zoom-in-50"
+          >
+            Apply Now
+          </Button>
+        </Link>
       </div>
     </div>
   );

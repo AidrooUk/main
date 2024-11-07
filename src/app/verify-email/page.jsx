@@ -1,8 +1,9 @@
 "use client";
 
+import LottePlayer from "@/components/LottePlayer";
 import axiosInstance from "@/lib/axios";
-import ilstraion from "@/public/images/illustration-02.svg";
-import Image from "next/image";
+
+import ilstraion from "@/asserts/jsonfile/EmailVerified.json";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -40,14 +41,17 @@ export default function VerifyEmailPage() {
     <div>
       {verified ? (
         <div>
-          <div className=" w-screen h-screen flex flex-col items-center justify-center ">
-            <Image
+          <div className=" w-screen   flex flex-col items-center justify-center ">
+            {/* <Image
               src={ilstraion}
               alt=""
               width={500}
               height={300}
               className="-mt-36"
-            />
+            /> */}
+            <div className=" ">
+              <LottePlayer animationData={ilstraion} loop={true} />
+            </div>
             <div className="flex flex-col items-center justify-center gap-4  ">
               <h1 className="text-2xl text-primary_color font-semibold">
                 Email verification successful!

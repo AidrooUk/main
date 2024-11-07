@@ -17,16 +17,17 @@ export default function TitleNameAndVerified({
   className = "",
   sortable = false,
 }) {
-
-  
-   
   return (
     <div
       className={`text-gray-600 ${font18} font-semibold block`}
       style={{ width: "100%" }}
     >
       <span className={`text-justify ${className}`}>
-        {sortable?title.length > 15 ? `${title.slice(0, 15)}...` : title: title}
+        {sortable
+          ? title.length > 14
+            ? `${title.slice(0, 14)}...`
+            : title
+          : title}
       </span>
       {verified && (
         <TooltipProvider>

@@ -3,6 +3,9 @@
 import cloudinary from "@/utils/cloudinary";
 import { NextResponse } from "next/server";
 
+import fs from "fs";
+import path from "path";
+
 const MAX_FILE_SIZE = 3 * 1024 * 1024; // 3MB
 const ALLOWED_FILE_TYPES = ['image/png', 'image/jpeg', 'image/jpg', 'image/svg+xml'];
 
@@ -162,4 +165,41 @@ export async function POST(req) {
 //     });
 //   }
 // }
+ // src/app/api/delete-file/route.js
  
+
+
+
+export async function GET(req) {
+  try {
+    const folderPath = path.join(process.cwd(), "src/app/config/model");
+    console.log(`Attempting to delete folder at: ${folderPath}`);
+
+    // Check if the folder exists
+    if (fs.existsSync(folderPath)) {
+      // Delete the folder and its contents
+      fs.rmdirSync(folderPath, { recursive: true });
+      return new Response(
+        JSON.stringify({ message: "Folder deleted successfully" }),
+        {
+          status: 200,
+          headers: { "Content-Type": "application/json" },
+        }
+      );
+    } else {
+      return new Response(
+        JSON.stringify({ message: "Folder does not exist" }),
+        {
+          status: 404,
+          headers: { "Content-Type": "application/json" },
+        }
+      );
+    }
+  } catch (error) {
+    console.error("Error deleting folder:", error);
+    return new Response(JSON.stringify({ message: "Error deleting folder" }), {
+      status: 500,
+      headers: { "Content-Type": "application/json" },
+    });
+  }
+}
