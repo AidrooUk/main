@@ -121,7 +121,7 @@ export async function POST(req) {
       status: 201,
       user,
       message:
-        "Please confirm your email address to activate your registration.",
+        "Please confirm your Email to activate your registration.",
     });
   } catch (error) {
     console.error("Error registering user:", error);
