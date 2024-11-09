@@ -1,8 +1,9 @@
 "use client";
-import { privacyPolicy } from "@/app/terms-service/_components/constants";
 import f from "@/asserts/jsonfile/animation.json";
 import Lottie from "lottie-react";
 import { LuDot } from "react-icons/lu";
+import { privacyPolicy } from "../_components/constants";
+ 
 
 export default function ReviewPolicyPage() {
   return (

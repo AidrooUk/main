@@ -113,7 +113,7 @@ export const footerLinks = [
         link: "#",
       },
       {
-        title: "Trums & Conditions",
+        title: "Trams & Conditions",
         link: "/terms-conditions",
       },
       {

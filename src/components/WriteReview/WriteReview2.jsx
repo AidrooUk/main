@@ -38,10 +38,10 @@ export function WriteReview2({ profileId }) {
   const [success, setSuccess] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [clicked, setClicked] = useState(false);
-
+const [error, setError] =useState("");
   const averageRating = (serviceRating + valueRating + recommendRating) / 3;
   let rating = Math.floor(averageRating);
-  const [ setError] = useState(null);
+ 
 
   const reviewData = {
     profileId,

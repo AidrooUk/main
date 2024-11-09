@@ -1,8 +1,8 @@
 "use client"
-import { onlineJobsPrivacyPolicy } from "@/app/terms-service/_components/constants";
 import f from "@/asserts/jsonfile/Jobs_Privacy_policy.json";
 import Lottie from "lottie-react";
 import { LuDot } from "react-icons/lu";
+import { onlineJobsPrivacyPolicy } from "../_components/constants";
 export default function JosPrivacyPolicy() {
   return (
     <div  >
@@ -15,8 +15,7 @@ export default function JosPrivacyPolicy() {
             <div className="w-80 mx-auto">
               <Lottie
                 animationData={f}
-                autoPlay={false} // Do not autoplay, control via ref
-                // Control loop based on prop
+                autoPlay={false} 
               />
             </div>
             <div>

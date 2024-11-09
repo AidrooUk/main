@@ -24,8 +24,8 @@ export default function TitleNameAndVerified({
     >
       <span className={`text-justify ${className}`}>
         {sortable
-          ? title.length > 14
-            ? `${title.slice(0, 14)}...`
+          ? title.length > 12
+            ? `${title.slice(0, 12)}...`
             : title
           : title}
       </span>

@@ -1,5 +1,5 @@
 import { businessProfilePic, categories, myReview } from "@/exportImage";
-import { fetchProfiles } from "@/queries/admin-dashboard-getProfiles";
+import { fetchProfilesForBusiness } from "@/queries/admin-dashboard-getProfiles";
 import Image from "next/image";
 import Link from "next/link";
 import { FaRegPaperPlane } from "react-icons/fa";
@@ -12,8 +12,7 @@ const BusinessProfileSlider = async ( ) => {
 
  
 
-  const { businessProfiles } =
-    await fetchProfiles({});
+  const { businessProfiles } = await fetchProfilesForBusiness();
 
   return (
     <div className="flex flex-col overflow-hidden max-w-7xl mx-auto ">

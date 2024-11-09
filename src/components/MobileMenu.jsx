@@ -305,11 +305,10 @@ export default function MobileMenu() {
                   href="/category"
                   className="flex items-center gap-3 border-b  -ml-1 border-gray-300 pb-4"
                 >
-                   <div className="w-6 " >
+                  <div className="w-6 ">
+                    <LottePlayer animationData={more} loop={true} />
+                  </div>
 
-                    <LottePlayer animationData={more} loop={true}  />
-                   </div>
-                   
                   <h1
                     className={`${font16}   hover:text-primary_color transition-all duration-300 ease-in-out -ml-1 `}
                   >
@@ -333,12 +332,12 @@ export default function MobileMenu() {
                   </AccordionTrigger>
                   <AccordionContent className="pl-8 transition-all duration-300 ease-in-out">
                     <ul className="flex flex-col gap-3">
-                      <Link href="/terms-service">
+                      <Link href="/terms-conditions">
                         <li className="text-[16px]  hover:text-primary_color cursor-pointer transition-all duration-300 ease-in-out">
                           Terms of service
                         </li>
                       </Link>
-                      <Link href="/terms-service">
+                      <Link href="/terms-conditions">
                         <li className="text-[16px]  hover:text-primary_color cursor-pointer transition-all duration-300 ease-in-out">
                           Privacy Policy
                         </li>

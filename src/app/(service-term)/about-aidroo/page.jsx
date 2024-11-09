@@ -1,10 +1,11 @@
-import { aboutAidroo } from "@/app/terms-service/_components/constants";
 import profile from "@/asserts/jsonfile/ceophoto.jpg";
 import ImageComponent from "@/components/ImageComponent";
 import { facebook, linkedin } from "@/exportImage";
 import { Mail } from "lucide-react";
 import Link from "next/link";
 import { LuDot } from "react-icons/lu";
+import { aboutAidroo } from "../_components/constants";
+ 
  
 const AboutTermsContent = () => {
   return (
@@ -64,7 +65,7 @@ const AboutTermsContent = () => {
           </button>
           <div className="profile-pic">
             <ImageComponent
-              src={profile}
+              src={profile||""}
               alt="profile"
               width="100%"
               height="100%"

@@ -116,6 +116,76 @@ export async function fetchProfiles({
   }
 }
 
+ 
+
+export async function fetchProfilesForBusiness() {
+  const minRating = 3;
+
+  try {
+    const { rows: businessProfiles } = await db.User.findAndCountAll({
+      attributes: ["username", "email"],
+      include: [
+        {
+          model: db.BusinessProfile,
+          as: "businessProfile",
+          where: { status: "approved" },
+          required: true,
+        },
+        {
+          model: db.Address,
+          as: "addresses",
+          required: true,
+        },
+      ],
+      order: [["createdAt", "DESC"]],
+    });
+
+    const plainProfiles = await Promise.all(
+      businessProfiles.map(async (profile) => {
+        const totalReviews = await db.Review.count({
+          where: { profileId: profile.username, status: "approved" },
+        });
+
+        const averageRatingResult = await db.Review.findOne({
+          where: { profileId: profile.username, status: "approved" },
+          attributes: [
+            [
+              db.Sequelize.fn("AVG", db.Sequelize.col("Review.rating")),
+              "averageRating",
+            ],
+          ],
+          raw: true,
+        });
+
+        const averageRating = parseFloat(
+          averageRatingResult?.averageRating || 0
+        );
+
+        if (averageRating < minRating) {
+          return null;
+        }
+
+        return {
+          ...profile.toJSON(),
+          totalReviews,
+          averageRating: averageRating.toFixed(1),
+        };
+      })
+    );
+
+    const filteredProfiles = plainProfiles.filter(
+      (profile) => profile !== null
+    );
+
+    return {
+      businessProfiles: filteredProfiles,
+      totalRecords: filteredProfiles.length,
+    };
+  } catch (error) {
+    console.error("Error fetching profiles:", error);
+    throw new Error("Database query failed");
+  }
+}
 
 export async function fetchSingleProfile({ username }) {
   try {

@@ -38,7 +38,7 @@ export default function DynamicSearchInput() {
       clearTimeout(debounceTimeout);
     };
   }, [search]);
-
+ 
   const handleSearch = async (query) => {
     try {
       if (query) {
@@ -138,6 +138,15 @@ export default function DynamicSearchInput() {
                 href={`/business/reviews/${profile.username}`}
                 className="flex justify-start cursor-pointer text-gray-700 hover:text-blue-400 hover:bg-blue-100 rounded-md px-2 py-1 my-2"
               >
+                {profile?.businessProfile?.profileThumb&&<div>
+                  <Image
+                    src={profile.businessProfile.profileThumb}
+                    className="w-10 h-10 rounded-full object-cover"
+                    alt="business image"
+                    width={40}
+                    height={40}
+                  />
+                </div>}
                 <div className="  font-medium px-2 flex flex-col">
                   
                     <TitleNameAndVerified
@@ -169,13 +178,7 @@ export default function DynamicSearchInput() {
                     </div>
                    
                 </div>
-                {/* {profile.businessProfile.verified && (
-                  <div className="text-sm font-normal text-gray-500 tracking-wide">
-                    <span className="inline-block align-baseline ms-2">
-                      <Image src={verifiedIcon} className="w-5 inline-block" />
-                    </span>
-                  </div>
-                )} */}
+               
               </Link>
             </div>
           );
