@@ -216,7 +216,7 @@ export default function Footer() {
             <Image src={logo} alt="image"  priority={true} />
           </div>
           <Heading className="font-semibold  text-sm text-center pb-4">
-            Copyrights © Aidroo All rights reserved 2024
+            Copyrights © Aidroo All rights reserved 2025
           </Heading>
         </div>
       </div>
